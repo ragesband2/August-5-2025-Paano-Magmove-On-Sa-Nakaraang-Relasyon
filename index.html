@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paano Magmove On Sa Nakaraang Relasyon</title>
+<style>
+  /* Title Styles */
+  .title-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px 0;
+  }
+  
+  .main-title {
+    color: white;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 0 0 10px cyan, 0 0 20px magenta, 0 0 30px red;
+    margin: 0;
+    letter-spacing: 2px;
+    animation: textGlow 2s ease infinite;
+  }
+  
+  .subtitle {
+    color: #ff9e9e;
+    font-size: 1.2em;
+    margin-top: 10px;
+    text-shadow: 0 0 5px #ff6b6b;
+    animation: subtitleGlow 2s ease infinite;
+  }
+  
+  .subtitle p {
+    margin: 5px 0;
+  }
+  
+  /* Content Styles */
+  .content-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 150px); /* Adjust height to account for title */
+    padding: 0 20px 20px 20px;
+  }
+  
+  .content-section {
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-y: auto;
+  }
+  
+  .upper-left-text {
+    position: absolute;
+    top: 100px;
+    left: 30px;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 0 0 10px cyan, 0 0 20px magenta, 0 0 30px red;
+    z-index: 10;
+  }
+  
+  h2 {
+    color: white;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #424242;
+    text-align: center;
+    animation: textGlow 2s ease infinite;
+  }
+  
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  li {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    animation: textGlow 2s ease infinite;
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+  }
+  
+  li:hover {
+    text-shadow: 0 0 15px cyan, 0 0 25px magenta, 0 0 35px red;
+    transform: scale(1.02);
+    cursor: pointer;
+  }
+  
+  .number {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background-color: #333;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    margin-right: 10px;
+    font-weight: bold;
+  }
+  
+  /* Background Animation Styles */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: black;
+    position: relative;
+    font-family: Arial, sans-serif;
+  }
+  
+  .background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('1.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease;
+    opacity: 1;
+    z-index: 1;
+  }
+  
+  .gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 255, 0.4);
+    animation: bodyGradient 10s infinite linear;
+    z-index: 2;
+  }
+  
+  .border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 10px solid transparent;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(45deg, magenta, deeppink, red, purple);
+    border-image-repeat: stretch;
+    margin: 0;
+    animation: borderPulse 10s infinite linear;
+    z-index: 3;
+  }
+  
+  /* Continuous neon glow animation for paragraphs */
+  .neon-paragraph {
+    color: white;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin: 20px 0;
+    animation: paragraphGlow 2s ease-in-out infinite;
+  }
+  
+  @keyframes paragraphGlow {
+    0% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+    33% { text-shadow: 0 0 5px magenta, 0 0 10px magenta, 0 0 15px magenta; }
+    66% { text-shadow: 0 0 5px red, 0 0 10px red, 0 0 15px red; }
+    100% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+  }
+  
+  @keyframes textGlow {
+    0% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+    33% { text-shadow: 0 0 5px magenta, 0 0 10px magenta, 0 0 15px magenta; }
+    66% { text-shadow: 0 0 5px red, 0 0 10px red, 0 0 15px red; }
+    100% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+  }
+  
+  @keyframes subtitleGlow {
+    0% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+    50% { text-shadow: 0 0 5px magenta, 0 0 10px magenta, 0 0 15px magenta; }
+    100% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+  }
+  
+  @keyframes bodyGradient {
+    0% { background: rgba(255, 0, 255, 0.4); }
+    8.33% { background: rgba(255, 127, 0, 0.4); }
+    16.66% { background: rgba(255, 255, 0, 0.4); }
+    25% { background: rgba(127, 255, 0, 0.4); }
+    33.33% { background: rgba(0, 255, 127, 0.4); }
+    41.66% { background: rgba(0, 255, 255, 0.4); }
+    50% { background: rgba(0, 127, 255, 0.4); }
+    58.33% { background: rgba(0, 0, 255, 0.4); }
+    66.66% { background: rgba(127, 0, 255, 0.4); }
+    75% { background: rgba(255, 0, 255, 0.4); }
+    83.33% { background: rgba(255, 0, 127, 0.4); }
+    91.66% { background: rgba(255, 127, 0, 0.4); }
+    100% { background: rgba(255, 0, 255, 0.4); }
+  }
+  
+  @keyframes borderPulse {
+    0% { border-color: rgba(255, 0, 255, 0.8); }
+    8.33% { border-color: rgba(255, 127, 0, 0.8); }
+    16.66% { border-color: rgba(255, 255, 0, 0.8); }
+    25% { border-color: rgba(127, 255, 0, 0.8); }
+    33.33% { border-color: rgba(0, 255, 127, 0.8); }
+    41.66% { border-color: rgba(0, 255, 255, 0.8); }
+    50% { border-color: rgba(0, 127, 255, 0.8); }
+    58.33% { border-color: rgba(0, 0, 255, 0.8); }
+    66.66% { border-color: rgba(127, 0, 255, 0.8); }
+    75% { border-color: rgba(255, 0, 255, 0.8); }
+    83.33% { border-color: rgba(255, 0, 127, 0.8); }
+    91.66% { border-color: rgba(255, 127, 0, 0.8); }
+    100% { border-color: rgba(255, 0, 255, 0.8); }
+  }
+</style>
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background"></div>
+  <div class="gradient-overlay"></div>
+  <div class="border"></div>
+  
+  <!-- Title at Top Center with Continuous Glow Animation -->
+  <div class="title-container">
+    <h1 class="main-title">Paano Magmove On Sa Nakaraang Relasyon</h1>
+    <h3 class="subtitle">
+      <p>Bakit hindi nako papayag sa monogamy at bigamy dahil adultery na ito sa panahon ngayon concubinage na dapat kami kasi tamang tao ito na mahirap hanapin!!! so payag nako sa 1-100 girlfriends POLYGAMY STATE OF VIEWS</p>
+    </h3>
+  </div>
+  
+  <!-- Content Container -->
+  <div class="content-container">
+    <!-- Main Content Section -->
+    <div class="content-section">
+      <h2>Bakit gusto 1-100 girlfriends legal wives to polygamy para walang boyfriends at hindi ako mapikot baka mag-away kami!!!</h2>
+      
+      <p class="neon-paragraph">
+        Iba impact ng first love ng isang tao. Sa taong mahal ikaw lang wala ng iba. Pero once na binusted ka at nagdivorce sa kasal ninyo kapag nasira ang trust. Mahirap na ito ibalik ngayon. Kung hindi ka makakamove on kayna ex! 2 choices its either single sya habambuhay kung pikot kalimot ka na dapat may iba nayan. Ikaw lumabas ka na sa boundary nayun. Kapag may third party na yung ex mo mag-inggat ka dyan dahil once na mangalahati ka sa ex mong may iba ka na! Matuto ka magmove on iwan mo na ang ex mo at palitan mo ng bago ito. Once na masira ito ni third party ikaw at ang ex mo ay madadamay. Hayaan mo sila wala ka ng magagawa kung yun ang gusto ng ex mo respetuhin mong wag nayan balikan at iwan mo na ex mo sa iba ngayon sa bigamy kapag ganun parin nangyari binusted matuto ka mangabit sa mga single na third party. Pero ang gusto ng third party mo mahalin ito ng buo at iwan na si ex mo. Magpolygamy ka na kasi once na malaman mo pa talaga babalikan pa 2 exes sino madadamay yung bagong relasyon. Kasi kapag umayaw si third party ayaw neto balikan si exes na iniwan ka na! Kaya move on hanap iba iwan si ex focus tayo sa bagong move on! 💔💔💔💔💔 😊😄😃🙂😊
+      </p>
+    </div>
+  </div>
+  
+  <script>
+    const background = document.querySelector('.background');
+    const totalImages = 13; 
+    let index = 1;
+    let isChanging = false;
+    
+    function changeImages() {
+      if (isChanging) return;
+      isChanging = true;
+      
+      background.style.transition = 'opacity 1s ease';
+      background.style.opacity = 0;
+      
+      setTimeout(() => {
+        background.style.backgroundImage = `url('${index}.jpeg')`;
+        background.style.opacity = 1;
+        
+        index = (index % totalImages) + 1;
+        
+        isChanging = false;
+      }, 1000);
+    }
+    
+    setInterval(changeImages, 4000);
+  </script>
+</body>
+</html>
